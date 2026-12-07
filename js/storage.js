@@ -12,8 +12,7 @@ window.App = window.App || {};
     unavailable: false  // localStorage를 쓸 수 없어 메모리에서만 동작
   };
 
-  // address: 네이버 지도 위치 검색어 (지번 주소로 검색하면 그 건물에 핀이 찍힌다)
-  // lat/lng: 식당 좌표 (구로.kr 식당 페이지 값). 회사와 같은 건물인지 가릴 때 쓴다
+  // address, lat/lng: 식당 지번 주소와 좌표 (구로.kr 식당 페이지 값). 지도 링크를 없앤 뒤로 화면에서는 쓰지 않는다
   // routeImage: 한신IT타워에서 가는 길 사진(앱 폴더 기준 경로). 있으면 카드 맨 아래에 보여 준다
   function createRestaurants() {
     return [

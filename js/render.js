@@ -55,25 +55,8 @@ window.App = window.App || {};
     return Number(price).toLocaleString('ko-KR') + '원';
   }
 
-  // 네이버 지도 검색: 주소를 붙이면 그 위치에 핀이 찍힌다
-  const NAVER_MAP_SEARCH = 'https://map.naver.com/p/search/';
-
   // 회사 위치 (가는 길 사진의 출발지)
-  const ORIGIN = { name: '한신IT타워', lat: 37.4824312, lng: 126.894382 };
-
-  function isSamePlace(a, b) {
-    return Math.abs(a.lat - b.lat) < 0.0002 && Math.abs(a.lng - b.lng) < 0.0002;
-  }
-
-  // 회사와 같은 건물이면 "같은 건물", 좌표가 없으면 "위치 보기" (네이버 지도 위치 검색).
-  // 다른 건물은 링크 대신 카드 아래의 가는 길 사진을 본다.
-  function mapLink(r) {
-    if (!r.address) return null;
-    const hasCoords = typeof r.lat === 'number' && typeof r.lng === 'number';
-    if (hasCoords && !isSamePlace(r, ORIGIN)) return null;
-    const label = hasCoords ? '같은 건물' : '위치 보기';
-    return externalLink('card__link card__link--map', label, NAVER_MAP_SEARCH + encodeURIComponent(r.address));
-  }
+  const ORIGIN = { name: '한신IT타워' };
 
   // 가는 길 사진 (앱 폴더 안의 img/ 파일만). 누르면 새 탭에서 크게 본다
   function routeImage(r) {
@@ -237,13 +220,11 @@ window.App = window.App || {};
         card.appendChild(el('p', 'card__empty', '등록된 메뉴가 없습니다'));
       }
 
-      // 가격 + (같은 건물) · 원문 보기 + 가는 길 사진
+      // 가격 + 원문 보기 + 가는 길 사진
       const foot = el('div', 'card__foot');
       const price = menu ? (menu.price != null ? menu.price : r.price) : null;
       if (price != null) foot.appendChild(el('p', 'card__price', formatPrice(price)));
       const links = el('div', 'card__links');
-      const map = mapLink(r);
-      if (map) links.appendChild(map);
       if (isSafeUrl(r.url)) {
         links.appendChild(externalLink('card__link', '원문 보기', r.url));
       }
