@@ -730,10 +730,15 @@ a:focus-visible {
   border-color: var(--color-gold);
 }
 
+/* 사진마다 비율이 달라서 정사각형으로 맞춰 자른다.
+   세로로 긴 사진은 출발 핀이 아래쪽에 있어서 아래를 기준으로 맞춘다. */
 .card__route img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center bottom;
 }
 
 /* =========================================================
