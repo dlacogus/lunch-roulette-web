@@ -13,13 +13,14 @@ window.App = window.App || {};
   };
 
   // address: 네이버 지도 위치 검색어 (지번 주소로 검색하면 그 건물에 핀이 찍힌다)
-  // lat/lng: 네이버 지도 길찾기 도착지 좌표 (구로.kr 식당 페이지 값)
+  // lat/lng: 식당 좌표 (구로.kr 식당 페이지 값). 회사와 같은 건물인지 가릴 때 쓴다
+  // routeImage: 한신IT타워에서 가는 길 사진(앱 폴더 기준 경로). 있으면 카드 맨 아래에 보여 준다
   function createRestaurants() {
     return [
-      { id: 'r5', name: '푸드포커스', location: '코오롱빌란트2차 B층 101호', address: '서울 구로구 구로동 222-8', lat: 37.4828914, lng: 126.8960338, hours: '11:00-13:30', price: 7500, url: 'https://구로.kr/cafeteria/푸드포커스', note: '' },
-      { id: 'r2', name: '더이츠푸드', location: '대륭포스트타워1차 B108호', address: '서울 구로구 구로동 212-8', lat: 37.4836784, lng: 126.8954191, hours: '11:00-13:30', price: 7500, url: 'https://구로.kr/cafeteria/더이츠푸드', note: '' },
+      { id: 'r5', name: '푸드포커스', location: '코오롱빌란트2차 B층 101호', address: '서울 구로구 구로동 222-8', lat: 37.4828914, lng: 126.8960338, hours: '11:00-13:30', price: 7500, url: 'https://구로.kr/cafeteria/푸드포커스', note: '', routeImage: 'img/route-r5.png' },
+      { id: 'r2', name: '더이츠푸드', location: '대륭포스트타워1차 B108호', address: '서울 구로구 구로동 212-8', lat: 37.4836784, lng: 126.8954191, hours: '11:00-13:30', price: 7500, url: 'https://구로.kr/cafeteria/더이츠푸드', note: '', routeImage: 'img/route-r2.png' },
       { id: 'r1', name: '한신IT타워 구내식당', location: '한신IT타워 B1 101호', address: '서울 구로구 구로동 235', lat: 37.4824312, lng: 126.894382, hours: '11:00-13:50', price: 7500, url: 'https://구로.kr/cafeteria/한신IT타워구내식당', note: '' },
-      { id: 'r3', name: '더삼흥 한식뷔페', location: '에이스하이엔드타워1차 B1', address: '서울 구로구 구로동 235-2', lat: 37.4815354, lng: 126.893435, hours: '11:00-14:00', price: 8000, url: 'https://구로.kr/cafeteria/더삼흥한식뷔페', note: '현금가 7,000원 이벤트 (~12/31)' }
+      { id: 'r3', name: '더삼흥 한식뷔페', location: '에이스하이엔드타워1차 B1', address: '서울 구로구 구로동 235-2', lat: 37.4815354, lng: 126.893435, hours: '11:00-14:00', price: 8000, url: 'https://구로.kr/cafeteria/더삼흥한식뷔페', note: '현금가 7,000원 이벤트 (~12/31)', routeImage: 'img/route-r3.png' }
     ];
   }
 

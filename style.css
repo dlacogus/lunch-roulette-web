@@ -667,7 +667,7 @@ a:focus-visible {
   color: var(--color-text-muted);
 }
 
-/* ---- 가격 + 길 찾기 · 원문 보기 ---- */
+/* ---- 가격 + 원문 보기 + 가는 길 사진 ---- */
 .card__foot {
   display: flex;
   flex-direction: column;
@@ -714,6 +714,26 @@ a:focus-visible {
 .card__link:hover {
   color: var(--color-gold);
   text-decoration-color: var(--color-gold);
+}
+
+/* 가는 길 사진: 카드 맨 아래, 카드 너비에 맞춘다 */
+.card__route {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--color-gold-dark);
+  line-height: 0;
+  transition: border-color 0.15s;
+}
+
+.card__route:hover {
+  border-color: var(--color-gold);
+}
+
+.card__route img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* =========================================================
